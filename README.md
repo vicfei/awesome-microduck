@@ -1,81 +1,114 @@
-# 🦆 Awesome Microduck / DuckBuddy
+<div align="center">
 
-开源双足机器鸭生态的中文资源清单。维护者是一只 HD-1910 实机的主人——清单里的筛选要点与安全提示来自真实上手验证，不是搬运。
+# Awesome Microduck & DuckBuddy 🦆
 
-> Microduck 是 [Pollen Robotics](https://github.com/pollen-robotics) 的开源双足机器鸭（Apache-2.0）；[DuckBuddy](https://github.com/Animan-AI/DuckBuddy) 是其社区衍生项目（换用飞特舵机 + 香橙派主控，双机型）。本清单为个人整理，与官方项目无关；信息以各仓库当前版本为准。
+**A curated guide to the open-source bipedal robot duck ecosystem — projects, RL training stack, community policy hub, hardware replication and onboard tooling.**
 
-## 🧭 按需求快速入口
+<p>
+  <a href="README.zh-CN.md">简体中文</a> | <b>English</b>
+</p>
 
-| 我想… | 去 |
+<p>
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-CC_BY_4.0-lightgrey.svg" alt="License: CC BY 4.0"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
+  <a href="https://github.com/vicfei/awesome-microduck/stargazers"><img src="https://img.shields.io/github/stars/vicfei/awesome-microduck.svg?style=social" alt="Stars"></a>
+</p>
+
+<img src="https://github.com/Animan-AI/DuckBuddy/raw/main/docs/media/demo.gif" width="420" alt="Microduck walking demo (from the DuckBuddy repo)">
+
+* gifs and assets above are from the [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) repository
+
+</div>
+
+> Maintained by the owner of a real HD-1910 unit 🦤 — the selection tips and safety notes below come from hands-on verification, not copy-paste.
+>
+> Microduck is an open-source bipedal robot duck by [Pollen Robotics](https://github.com/pollen-robotics) (Apache-2.0); [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) is a community derivative with Feetech servos and an Orange Pi brain, supporting two servo models. This list is a personal curation and is not affiliated with either project.
+
+## Contents
+
+- [Quick navigation](#-quick-navigation)
+- [Project family](#%EF%B8%8F-project-family)
+- [Policy hub](#-policy-hub)
+- [Train your own moves](#-train-your-own-moves)
+- [Hardware & replication notes](#-hardware--replication-notes)
+- [Onboard tools](#%EF%B8%8F-onboard-tools)
+- [Safety & etiquette](#-safety--etiquette)
+- [Contributing](#-contributing)
+- [License & credits](#-license--credits)
+
+## 🧭 Quick navigation
+
+| I want to… | Go to |
 |---|---|
-| 拥有一只 | [DuckBuddy README](https://github.com/Animan-AI/DuckBuddy)：BOM / r16 镜像 / 组装教程 / 项目主页 |
-| 让它学新动作 | [microduck_rl](https://github.com/pollen-robotics/microduck_rl) 训练栈 + DuckBuddy `training/` 双机型训练包 |
-| 直接用现成动作 | 社区策略库 [microduck.20231114.xyz](https://microduck.20231114.xyz/) |
-| 理解控制原理 | DuckBuddy 源码：robotd 50 Hz 控制环 + ONNX 策略推理（Rust）+ lifed 生命层（Python） |
+| Build one | [DuckBuddy README](https://github.com/Animan-AI/DuckBuddy) — BOM, r16 OS image, assembly guide, project site |
+| Teach it new moves | [microduck_rl](https://github.com/pollen-robotics/microduck_rl) training stack + DuckBuddy `training/` dual-model pack |
+| Use existing moves | Community policy hub — [microduck.20231114.xyz](https://microduck.20231114.xyz/) |
+| Understand how it works | DuckBuddy sources: robotd 50 Hz control loop + ONNX policy inference (Rust), lifed behavior layer (Python) |
 
-## 1️⃣ 项目家族
+## 🏗️ Project family
 
-| 项目 | 是什么 | 备注 |
+| Project | What it is | Notes |
 |---|---|---|
-| [Animan-AI/DuckBuddy](https://github.com/Animan-AI/DuckBuddy) | 双机型（飞特 HL-2915 3S / HD-1910 2S）完整开源系统：Rust 守护进程 + Python 生命层 + 网页控制台 + 双机型训练包 | 香橙派 Zero 3W（A733，3 TOPS NPU）；r16 镜像一键烧录 |
-| [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) | 上游原版：Radxa Zero 3W（RK3566）+ Dynamixel XL330 | DuckBuddy 的软件基座，Rust 守护进程由此继承 |
-| [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) | 官方训练栈：mjlab（MuJoCo Warp GPU 并行仿真）+ rsl_rl PPO + BAM 电机辨识 | Linux + NVIDIA GPU |
-| [Rhoban/bam](https://github.com/Rhoban/bam) | 执行器动力学辨识框架（电压-力矩-摩擦模型），sim2real 的关键一环 | DuckBuddy 用它实测辨识了 HL-2915 |
-| [LuwuDynamics/xgoduck_rl](https://github.com/LuwuDynamics/xgoduck_rl) | 陆吾动力的鸭 RL 仓库 | DuckBuddy 采用其 HD-1910 BAM M6 参数（Apache-2.0，已署名） |
+| [Animan-AI/DuckBuddy](https://github.com/Animan-AI/DuckBuddy) | Complete open-source system for two servo variants (Feetech HL-2915 3S / HD-1910 2S): Rust daemons + Python behavior layer + web console + dual-model training pack | Orange Pi Zero 3W (Allwinner A733, 3 TOPS NPU); flashable r16 image |
+| [pollen-robotics/microduck](https://github.com/pollen-robotics/microduck) | The original: Radxa Zero 3W (RK3566) + Dynamixel XL330 | The software base DuckBuddy builds on |
+| [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl) | Official training stack: mjlab (MuJoCo Warp GPU-parallel sim) + rsl_rl PPO + BAM actuator identification | Linux + NVIDIA GPU |
+| [Rhoban/bam](https://github.com/Rhoban/bam) | Actuator dynamics identification framework (voltage–torque–friction models) — the key to sim-to-real | DuckBuddy used it to identify real HL-2915 servos |
+| [LuwuDynamics/xgoduck_rl](https://github.com/LuwuDynamics/xgoduck_rl) | Luwu Dynamics' duck RL repo | DuckBuddy adopts its HD-1910 BAM M6 parameters (Apache-2.0, credited) |
 
-## 2️⃣ 策略生态 · [microduck.20231114.xyz](https://microduck.20231114.xyz/)
+## 🎮 Policy hub · [microduck.20231114.xyz](https://microduck.20231114.xyz/)
 
-社区策略库（非官方；实际文件托管在 Hugging Face，站点做索引与分类，**不审查内容**）：
+Community policy catalog (unofficial; files live on Hugging Face, the site indexes and classifies them — **it does not vet content**):
 
-- **策略目录**：1500+ 现成 RL 策略（一次性动作 / 步态 / 原地循环 / 坐站）
-- **任务板 `/tasks`**：460 个待训任务，每条配一行式训练命令
-- **动作库 `/motions`**：真人动捕 → 鸭动作重定向
-- **机器可读 API**：`/api/catalogue`、`/api/policy/<slug>/install.json`
+- **Catalog** — 1,500+ ready RL policies (one-shot tricks / gaits / in-place loops / sit-stand)
+- **Task board `/tasks`** — 460 ready-to-train tasks, each with a one-line training command
+- **Motion library `/motions`** — human mocap retargeted to duck motion
+- **Machine-readable API** — `/api/catalogue`, `/api/policy/<slug>/install.json`
 
-**HD-1910 用户装策略前「三查」**（实机验证的经验）：
+**Three checks before installing a policy on an HD-1910 duck** (from real-unit experience):
 
-1. `servos` 字段 = `hd1910`（`xl330` 的策略动作幅度与 2S 机型不匹配）
-2. `problems` 字段为空、obs 维度 = 61
-3. 许可证可接受（多数为 apache-2.0，个别含 NC 条款）
+1. The `servos` field is `hd1910` (`xl330` policies don't match the 2S hardware)
+2. The `problems` field is empty and the observation width is 61
+3. The license is acceptable (mostly apache-2.0, some carry NC terms)
 
-**安全须知**：ONNX 会直接进入 50 Hz 控制环——装陌生策略前先看 manifest，把鸭固定在托架上，首次运行全程有人。`i.sh` 一键脚本先读一遍再跑。
+**Safety**: an installed ONNX runs directly inside the 50 Hz control loop — read the manifest first, strap the duck to a stand, and never leave it unattended on the first run. Read `i.sh` before piping it to a shell.
 
-## 3️⃣ 训练自己的动作
+## 🎓 Train your own moves
 
-- 环境参照 [microduck_rl](https://github.com/pollen-robotics/microduck_rl) README：Linux + NVIDIA GPU + CUDA 虚拟环境
-- DuckBuddy 仓库 `training/`：双机型 BAM 参数、MJCF 模型、r16 全部 10 个动作的任务 ID 与成品 ONNX（`training/README.md` 有完整对照表）
-- **零基础入门**：DuckBuddy 仓库自带的 HD-1910 课堂训练包（约 10 MB，CPU 可跑，含 PPO 教学实现、预训练权重与图文教程，见 `site/downloads/`）
-- 训练完的部署四步：`sim_walk.py` 仿真核验 → ONNX 拷到板上 `~/robot/policies/` → 改 `duck.toml` 对应槽位 → **托稳/卸力后** `systemctl --user restart robotd-dev`，平地扶护验证
+- Environment per the [microduck_rl](https://github.com/pollen-robotics/microduck_rl) README: Linux + NVIDIA GPU + CUDA venv
+- DuckBuddy repo `training/`: dual-model BAM parameters, MJCF models, and the task IDs + final ONNX for all ten r16 skills (full mapping table in `training/README.md`)
+- **Zero-experience entry**: the HD-1910 classroom pack bundled in the DuckBuddy repo (~10 MB, CPU-only, ships a teaching PPO implementation, pretrained weights and an illustrated tutorial — see `site/downloads/`)
+- Deploy in four steps: verify in sim with `sim_walk.py` → copy the ONNX to `~/robot/policies/` on the robot → point the slot in `duck.toml` at it → **with the duck held/relaxed**, `systemctl --user restart robotd-dev`, then test on flat ground with a spotter
 
-## 4️⃣ 硬件与复刻须知
+## 🔩 Hardware & replication notes
 
-- 3D 打印工程（Bambau `.3mf`，PETG+TPU）与物料清单见 DuckBuddy 仓库 `hardware/print/` 与项目主页 BOM 页
-- **HAT 与 PDB/IMU 两块 PCB 的设计文件不随仓库发布**，需联系维护者获取（进群方式见其 README 与 Issues）——这是纯自助复刻的唯一外部依赖
-- 飞特舵机出厂 1M 波特率，而香橙派 UART7 实际只有 500k：新舵机改 ID / 波特率需要飞特 USB 调试板（CH343）
-- 电池：HD-1910 用 2S（满充 8.40 V），HL-2915 用 3S；robotd 开机自动识别电池节数，与配置不符拒绝上电
-- 舵机总线**禁止热插拔**；动任何线先断电池
+- 3D-print projects (Bambu `.3mf`, PETG+TPU) and the BOM live in the DuckBuddy repo (`hardware/print/`) and on the project site
+- **The HAT and PDB/IMU PCB design files are not published** — get the boards from the maintainer (see the upstream README/Issues for contact) — this is the only external dependency for a self-sourced build
+- Feetech servos ship at 1 Mbaud, but the Orange Pi UART7 tops out at 500 kbaud in practice: changing IDs/baud on new servos needs the Feetech USB debug board (CH343)
+- Batteries: HD-1910 uses 2S (8.40 V full), HL-2915 uses 3S; robotd auto-detects cell count at boot and refuses to power on mismatched packs
+- Never hot-plug the servo bus; disconnect the battery before touching wiring
 
-## 5️⃣ 板上工具（DuckBuddy 仓库 `tools/`）
+## 🛠️ Onboard tools (DuckBuddy repo, `tools/`)
 
-| 工具 | 用途 |
+| Tool | Purpose |
 |---|---|
-| `bringup` 装机工作台 | 电脑上开的网页四件套：舵机配置向导 / 关节映射 / 零位标定 / 整机六项体检 |
-| `joint_align` | MuJoCo 模型对照实机读数的关节映射与零位标定 |
-| `duck-mcp` | MCP 服务器：把鸭子接进 AI 工具链——8 个带热/电闸门的 tool（看、点头、摇头、发声、休息…） |
-| `robotctl` / `duckctl` | 板上 CLI / 笔记本侧 CLI（后者走蓝牙） |
+| `bringup` workbench | Web four-pack: servo provisioning wizard / joint mapping / zero calibration / six-item machine health check |
+| `joint_align` | Joint mapping and zero calibration against the MuJoCo model with live servo feedback |
+| `duck-mcp` | MCP server: wire the duck into your AI toolchain — 8 tools with thermal/battery gates (look, nod, shake, sound, rest…) |
+| `robotctl` / `duckctl` | On-robot CLI / laptop-side CLI (Bluetooth) |
 
-## 6️⃣ 安全与礼仪
+## 🤝 Safety & etiquette
 
-- 网页控制台（`:8088`）**无鉴权**：仅在可信局域网使用，不要暴露到公网或访客网络
-- 对上游贡献前先读其 `CONTRIBUTING.md`；英文文档翻译是 DuckBuddy 官方列出的待办方向
-- 社区交流以微信群为主（二维码在官方 README，过期可在 Issues 提醒更新）
+- The web console (`:8088`) has **no authentication**: use it only on a trusted LAN, never expose it to the internet or guest networks
+- Read a project's `CONTRIBUTING.md` before contributing; English docs translation is an officially listed to-do for DuckBuddy
+- Community chat is primarily WeChat-based (QR in the upstream README; ping via Issues if expired)
 
-## 🤝 贡献本清单
+## ✍️ Contributing
 
-欢迎 PR / Issue 补充资源，格式见 [CONTRIBUTING.md](CONTRIBUTING.md)。机器可读版本见本仓库 [`data/resources.json`](data/resources.json)。
+PRs and Issues welcome — link + one-line note + license (if applicable). See [CONTRIBUTING.md](CONTRIBUTING.md). A machine-readable mirror lives in [`data/resources.json`](data/resources.json).
 
-## 授权与致谢
+## 📄 License & credits
 
-- 本清单文本以 [CC-BY-4.0](LICENSE.md) 授权
-- 各链接内容版权归原作者 / 组织所有
-- 感谢 Pollen Robotics、DuckBuddy（Animan-AI）、Rhoban、Luwu Dynamics 与社区策略库维护者的开源工作
+- List text under [CC-BY-4.0](LICENSE.md)
+- All linked content remains the property of its authors/organizations
+- Thanks to Pollen Robotics, DuckBuddy (Animan-AI), Rhoban, Luwu Dynamics and the community policy hub maintainers for their open work

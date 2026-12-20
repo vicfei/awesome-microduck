@@ -1,19 +1,17 @@
-# 贡献指南
+# Contributing / 贡献指南
 
-欢迎补充资源！两种方式：
+**English** — two ways to help:
 
-**提 Issue**：给出链接 + 一句话说明 +（如适用）许可证。
+- **Open an Issue**: link + one-line note + license (if applicable).
+- **Open a PR**:
+  1. Add a row in the matching section of `README.md` (and `README.zh-CN.md` if you can — machine translation is fine, we'll polish)
+  2. Keep `data/resources.json` in sync (fields: `name`, `url`, `category`, `note`, `license` — notes in English)
+  3. Title says what you added
 
-**提 PR**：
+**Inclusion criteria**: directly relevant to the Microduck / DuckBuddy ecosystem (projects, tools, docs, tutorials, data, hardware alternatives) · publicly accessible (closed-source items must be labeled) · safety-relevant items described honestly, no endorsement by omission.
 
-1. 在 `README.md` 对应小节加一行（保持表格格式）
-2. 同步更新 `data/resources.json`（字段：`name`、`url`、`category`、`note`、`license`）
-3. 标题写清楚加了什么
+**Not accepted**: pure shopping links, unrelated self-promotion, unverifiable file-sharing links.
 
-**收录标准**：
+---
 
-- 与 Microduck / DuckBuddy 生态直接相关（项目、工具、文档、教程、数据、硬件替代方案）
-- 公开可访问；闭源内容请注明
-- 涉及安全风险的（如第三方策略）如实标注，不替读者背书
-
-**不收录**：纯商品导购、与生态无关的自推广、无法验证来源的网盘链接。
+**中文**：欢迎 Issue（链接+一句话说明+许可证）或 PR（README 双语同步 + `data/resources.json` 同步）。收录标准：与生态直接相关、公开可访问、如实标注风险；不收录纯导购、无关自推广和无法验证的网盘链接。

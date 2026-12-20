@@ -1,16 +1,16 @@
 {
   "updated": "2026-12-21",
-  "note": "Awesome Microduck/DuckBuddy 机器可读资源表；与 README.md 同步维护",
+  "note": "Machine-readable resource table for Awesome Microduck & DuckBuddy; keep in sync with README.md / README.zh-CN.md. Notes in English.",
   "resources": [
-    {"name": "DuckBuddy", "url": "https://github.com/Animan-AI/DuckBuddy", "category": "project", "note": "双机型（飞特 HL-2915/HD-1910）完整开源系统，香橙派 Zero 3W，r16 镜像", "license": "Apache-2.0 (docs CC-BY-4.0)"},
-    {"name": "Microduck", "url": "https://github.com/pollen-robotics/microduck", "category": "project", "note": "Pollen Robotics 上游原版，Radxa Zero 3W + Dynamixel XL330", "license": "Apache-2.0"},
-    {"name": "microduck_rl", "url": "https://github.com/pollen-robotics/microduck_rl", "category": "training", "note": "官方训练栈：mjlab (MuJoCo Warp) + rsl_rl PPO + BAM；Linux + NVIDIA GPU", "license": "Apache-2.0"},
-    {"name": "BAM", "url": "https://github.com/Rhoban/bam", "category": "training", "note": "执行器动力学辨识框架，sim2real 关键", "license": "见仓库"},
-    {"name": "xgoduck_rl", "url": "https://github.com/LuwuDynamics/xgoduck_rl", "category": "training", "note": "陆吾动力鸭 RL 仓库；DuckBuddy 采用其 HD-1910 BAM M6 参数", "license": "Apache-2.0"},
-    {"name": "Microduck 策略库", "url": "https://microduck.20231114.xyz/", "category": "policy", "note": "社区策略目录/460 任务板/动捕动作库；文件托管 Hugging Face，站点只索引不审查；HD-1910 三查：servos=hd1910、obs=61、许可证", "license": "各策略自带"},
-    {"name": "DuckBuddy 课堂训练包", "url": "https://github.com/Animan-AI/DuckBuddy/tree/main/site/downloads", "category": "training", "note": "约 10MB，CPU 可跑的 PPO 入门（含教学实现、预训练权重、图文教程）", "license": "见包内"},
-    {"name": "duck-mcp", "url": "https://github.com/Animan-AI/DuckBuddy/tree/main/tools/duck-mcp", "category": "tool", "note": "MCP 服务器：8 个带安全闸门的 tool，把鸭子接进 AI 工具链", "license": "Apache-2.0"},
-    {"name": "bringup 装机工作台", "url": "https://github.com/Animan-AI/DuckBuddy/tree/main/tools/bringup", "category": "tool", "note": "舵机配置/关节映射/零位标定/整机体检的网页四件套", "license": "Apache-2.0"},
-    {"name": "项目主页（BOM/组装/教程）", "url": "https://animan-ai.github.io/DuckBuddy/", "category": "docs", "note": "物料清单、组装说明、新手教程", "license": "CC-BY-4.0"}
+    {"name": "DuckBuddy", "url": "https://github.com/Animan-AI/DuckBuddy", "category": "project", "note": "Complete open-source system for two servo variants (Feetech HL-2915 3S / HD-1910 2S); Orange Pi Zero 3W, flashable r16 image", "license": "Apache-2.0 (docs CC-BY-4.0)"},
+    {"name": "Microduck", "url": "https://github.com/pollen-robotics/microduck", "category": "project", "note": "Upstream original by Pollen Robotics; Radxa Zero 3W + Dynamixel XL330", "license": "Apache-2.0"},
+    {"name": "microduck_rl", "url": "https://github.com/pollen-robotics/microduck_rl", "category": "training", "note": "Official training stack: mjlab (MuJoCo Warp) + rsl_rl PPO + BAM; Linux + NVIDIA GPU", "license": "Apache-2.0"},
+    {"name": "BAM", "url": "https://github.com/Rhoban/bam", "category": "training", "note": "Actuator dynamics identification framework; the key to sim-to-real", "license": "see repo"},
+    {"name": "xgoduck_rl", "url": "https://github.com/LuwuDynamics/xgoduck_rl", "category": "training", "note": "Luwu Dynamics duck RL repo; DuckBuddy adopts its HD-1910 BAM M6 parameters", "license": "Apache-2.0"},
+    {"name": "Microduck Policy Hub", "url": "https://microduck.20231114.xyz/", "category": "policy", "note": "Community catalog / 460-task board / mocap motion library; files on Hugging Face, site indexes without vetting. HD-1910 three checks: servos=hd1910, obs=61, license OK", "license": "per policy"},
+    {"name": "DuckBuddy classroom pack", "url": "https://github.com/Animan-AI/DuckBuddy/tree/main/site/downloads", "category": "training", "note": "~10 MB CPU-only PPO starter with teaching implementation, pretrained weights and tutorial", "license": "see package"},
+    {"name": "duck-mcp", "url": "https://github.com/Animan-AI/DuckBuddy/tree/main/tools/duck-mcp", "category": "tool", "note": "MCP server: 8 safety-gated tools to wire the duck into AI toolchains", "license": "Apache-2.0"},
+    {"name": "bringup workbench", "url": "https://github.com/Animan-AI/DuckBuddy/tree/main/tools/bringup", "category": "tool", "note": "Web four-pack: servo provisioning / joint mapping / zero calibration / machine health check", "license": "Apache-2.0"},
+    {"name": "Project site (BOM/assembly/tutorial)", "url": "https://animan-ai.github.io/DuckBuddy/", "category": "docs", "note": "Bill of materials, assembly guide, beginner tutorial", "license": "CC-BY-4.0"}
   ]
 }
