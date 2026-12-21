@@ -3,6 +3,20 @@
  "note": "Machine-readable resource table for Awesome Microduck & DuckBuddy; keep in sync with README.md / README.zh-CN.md. Notes in English.",
  "resources": [
   {
+   "name": "microduck-challenges",
+   "url": "https://github.com/pollen-robotics/microduck-challenges",
+   "category": "🏛️ Official",
+   "note": "One training folder per open Arena challenge — sprint, roller sprint, hill climb, Got a Talent, Tug of War, Sock Heist — each checkable, publishable to the Hub and entered into the leaderboard from the CLI, with an AGENTS.md for coding agents. Python 3.12. No LICENSE file at time of listing.",
+   "license": ""
+  },
+  {
+   "name": "microduck_emotions (design repo)",
+   "url": "https://github.com/pollen-robotics/microduck_emotions",
+   "category": "🏛️ Official",
+   "note": "The design repository behind the emotions dataset: 14 emotions as 0.1 s keyframes plus WAV sounds, a runtime patch playing them from the gamepad, and a Python duck-voice synthesiser. Early prototype; keyframes are servo-agnostic radian offsets, portable with adaptation. Apache-2.0.",
+   "license": "Apache-2.0"
+  },
+  {
    "name": "pollen-robotics/microduck",
    "url": "https://github.com/pollen-robotics/microduck",
    "category": "🏛️ Official > Software",
@@ -246,6 +260,20 @@
    "category": "🎓 Simulation and Training",
    "note": "Luwu Dynamics' duck RL repo; the source of the HD-1910 BAM M6 actuator parameters DuckBuddy trains on (Apache-2.0, credited).",
    "license": "Apache-2.0"
+  },
+  {
+   "name": "Datawhale 具身智能教程 · MicroDuck RL 实践",
+   "url": "https://github.com/datawhalechina/dive-into-embodied-ai/blob/master/docs/practices/humanoid/microduck-rl/index.md",
+   "category": "🎓 Simulation and Training",
+   "note": "Datawhale's open Chinese textbook chapter walking the official microduck_rl stack end to end for beginners — PPO concepts via the walking task, reward-design experiments, a 64-env smoke run then 1500-iteration training, TensorBoard reading and checkpoint replay — with a matching reproduction dataset on the Hub. In Chinese; excellent entry-level writing.",
+   "license": ""
+  },
+  {
+   "name": "Datawhale 机器人智能体 (agentic-robotics)",
+   "url": "https://github.com/datawhalechina/agentic-robotics",
+   "category": "🎓 Simulation and Training",
+   "note": "Datawhale's Chinese course on LLM agents driving robots — harness, tool gating, orchestration, monitoring/recovery, memory and skill evolution, with SO-101 and R1-7A labs. No Microduck content, but it is the methodology layer behind duck-controlling agents such as duck-mcp. CC BY-NC-SA 4.0.",
+   "license": "CC BY-NC-SA 4.0"
   },
   {
    "name": "Isaac Lab Microduck port",
@@ -637,7 +665,7 @@
    "url": "https://github.com/Vottivott/microduck-playground",
    "category": "🎓 Simulation and Training > Experiments and Tricks",
    "note": "Independent continuation of `microduck_rl` collecting reproducible experiments, policy demonstrations and printable hardware add-ons, rebased on a pinned upstream commit, with a [website](https://microduckplayground.com) showing the skills it learned.",
-   "license": ""
+   "license": "Apache-2.0 (software); CC BY-NC-SA 4.0 (hardware)"
   },
   {
    "name": "microduck-rl-lab",
@@ -1967,7 +1995,7 @@
    "url": "https://github.com/microai-lab/microduck-studio",
    "category": "📱 Apps and Ports > Control Panels and Builders",
    "note": "Local control room that puts `robotd` status, safe control and the MuJoCo body behind one browser page, deliberately duplicating none of the safety, inference or physics it fronts. Readme in English and Chinese.",
-   "license": ""
+   "license": "MIT"
   },
   {
    "name": "Duck Studio",
@@ -2103,6 +2131,41 @@
    "license": "CC BY-NC-SA 4.0"
   },
   {
+   "name": "wonderduck_studio",
+   "url": "https://github.com/Hiwonder/wonderduck_studio",
+   "category": "🔩 Hardware and Fabrication",
+   "note": "Zero-install :8090 web console for the Hiwonder WonderDuck: motion editing, 3D IMU calibration and ONNX policy upload/deploy. AGPL-3.0. Completes the four-repo WonderDuck family.",
+   "license": "AGPL-3.0"
+  },
+  {
+   "name": "boris721/microduck-3d",
+   "url": "https://github.com/boris721/microduck-3d",
+   "category": "🔩 Hardware and Fabrication",
+   "note": "Official simulator assets extracted for reuse: 43 binary STLs (shell, head, legs, rollers, XL-330 servos, boards), two MuJoCo MJCF models (legs ~0.3 m/s, rollers ~0.6 m/s) and 14-DOF kinematics JSON — handy for digital twins and sim work. XL-330 geometry — prints are not HD-1910 compatible; not to be confused with the hwihwalab teleop Space of the same prefix. No license file at time of listing.",
+   "license": ""
+  },
+  {
+   "name": "LuwuDynamics/xgoduck_hardware",
+   "url": "https://github.com/LuwuDynamics/xgoduck_hardware",
+   "category": "🔩 Hardware and Fabrication",
+   "note": "Luwu Dynamics' XGO-Duck hardware sister repo to xgoduck_rl: full PCBA production files for the Arduino UNO Q carrier board, two complete 3MF print projects (V2 standard / V5 audio-video), 47/51 STLs with TPU feet, and a BOM for 15 Feetech 1910 servos on 2S. Own structural geometry — parts do not swap with DuckBuddy/kissqy prints, and its UPSTREAM.md explicitly warns against reusing upstream policies across servo models. Hardware CC BY-NC-SA 4.0.",
+   "license": "CC BY-NC-SA 4.0"
+  },
+  {
+   "name": "zhuoligetu123/microduck-hd1910m",
+   "url": "https://github.com/zhuoligetu123/microduck-hd1910m",
+   "category": "🔩 Hardware and Fabrication",
+   "note": "Radxa ZERO 3W + Feetech HD1910M ×15 + BNO08x build running the four Luwu official ONNX policies unmodified (walk / pick / getup / a ~367° roulade, sim-verified) with URDF, servo ID maps and zero-position math. Three cautions: no LICENSE and ONNX redistribution terms unconfirmed; sim-only; HD1910M is a different servo from HD-1910 — do not port policies without checking compatibility.",
+   "license": ""
+  },
+  {
+   "name": "balenaEtcher",
+   "url": "https://github.com/balena-io/etcher",
+   "category": "🔩 Hardware and Fabrication",
+   "note": "The OS-image flasher this list's maintainer uses to write duck images to SD cards (Windows/macOS/Linux): validates writes and guards against flashing the wrong drive. Apache-2.0.",
+   "license": "Apache-2.0"
+  },
+  {
    "name": "Fanduck",
    "url": "https://github.com/7757/fanduck",
    "category": "🔩 Hardware and Fabrication > Replicas and Builds",
@@ -2195,9 +2258,9 @@
   },
   {
    "name": "kryakva",
-   "url": "https://github.com/AleksWolf/kryakva",
+   "url": "https://github.com/axsystemshq/kryakva",
    "category": "🔩 Hardware and Fabrication > Replicas and Builds",
-   "note": "Custom duck on fifteen HD-1910 servos with parts drawn from scratch, its own PCB, a Radxa Zero 3W, camera, rangefinder, microphone and speaker, and policies trained for these servos; it stands up, walks and turns from a DualSense pad. Code Apache-2.0, 3D models CC BY-NC-SA 4.0, in English and Russian.",
+   "note": "Custom duck on fifteen HD-1910 servos with parts drawn from scratch, its own PCB, a Radxa Zero 3W, camera, rangefinder, microphone and speaker, and policies trained for these servos; it stands up, walks and turns from a DualSense pad. Code Apache-2.0, 3D models CC BY-NC-SA 4.0, in English and Russian. (repository moved from AleksWolf to axsystemshq)",
    "license": "Apache-2.0"
   },
   {
@@ -2239,15 +2302,15 @@
    "name": "microduck-replica",
    "url": "https://github.com/fanhao375/microduck-replica",
    "category": "🔩 Hardware and Fabrication > Reconstructions, CAD and Printable Parts",
-   "note": "Reconstruction study deriving assembly and exploded drawings, CAD-importable assemblies, a fastener list and an electronics teardown (Radxa Zero 3W, TTL servo bus, the two custom boards) from the public MJCF, STL meshes and runtime source, in English and Chinese and not verified against physical hardware.",
-   "license": ""
+   "note": "Feetech HD-1910 replica verified on physical hardware (standing, walking, forward-roll recovery): three self-made boards with KiCad sources, flashable images per board (Radxa ZERO 3W / Cubie A7Z / Orange Pi Zero 3W), a web console and Training Studio, a BOM with purchase links, a 12-episode assembly video series and a 24-page PDF manual, in Chinese, English and Russian. Code Apache-2.0; models and docs CC BY-NC-SA 4.0.",
+   "license": "Apache-2.0"
   },
   {
    "name": "microduck-replica-cad",
    "url": "https://github.com/fanhao375/microduck-replica-cad",
    "category": "🔩 Hardware and Fabrication > Reconstructions, CAD and Printable Parts",
-   "note": "The companion drawing set for that reconstruction: 56 editable SolidWorks parts and assemblies rather than meshes, plus a 21-page assembly manual, modelled from scratch by a named author. In Chinese.",
-   "license": ""
+   "note": "Editable SolidWorks reconstruction (56 parts) with releases adding an HD-1910-adapted FT v2.2 variant (77 SolidWorks parts + 13 changed STEPs) alongside the XL330 v1.1 set — servo-horn parts are not interchangeable between variants — plus a 24-page assembly PDF, grouped Excel BOM (~¥2969) and offline 3D assembly HTML. CC BY-NC-SA 4.0, from the upstream meshes.",
+   "license": "CC BY-NC-SA 4.0"
   },
   {
    "name": "microduck-hardware-replica",
@@ -2379,7 +2442,7 @@
    "name": "MicroDuck Maker",
    "url": "https://github.com/lxm/microduck-maker",
    "category": "🔩 Hardware and Fabrication > Calibration and Assembly Tools",
-   "note": "Maintenance toolkit for HD-1910 builds: per-joint zero calibration with a 3D reference, backup and restore, and a servo numbering and assembly check you can [view online](https://lxm.github.io/microduck-servo-guide/). Original code MIT; the bundled kissqy reference code and CAD-derived models keep their non-commercial terms. In Chinese.",
+   "note": "Maintenance toolkit for HD-1910 builds: per-joint zero calibration with a 3D reference, backup and restore, a servo numbering and assembly check viewable online, 3D-printed calibration jigs, and an experimental Orange Pi Zero 3W image release (kissqy base; boot not yet verified on hardware). Original code MIT; bundled kissqy reference code and CAD-derived models keep their non-commercial terms. In Chinese.",
    "license": "MIT"
   },
   {
