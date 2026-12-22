@@ -1606,6 +1606,13 @@
    "license": ""
   },
   {
+   "name": "LightNav-0.5",
+   "url": "https://github.com/lightorigins/LightNav-0.5",
+   "category": "🤖 Agent Tools and MCP",
+   "note": "Zero-shot general navigation VLM from Light Origins (cross-embodiment and cross-scene; R2R 79.5% SR with one weight set) whose MuJoCo demo officially ships a MicroDuck soccer scene — `setup_robot_assets.py microduck` then `run.sh --scene soccer` — driven through a local :8088 console or a WebSocket service for instruction following (\"Kick the ball into the goal.\"), plus a stock-vLLM plugin. Free under the Light License below 50 devices / $100k revenue; commercial use beyond that needs written consent.",
+   "license": ""
+  },
+  {
    "name": "MicroduckHub",
    "url": "https://microduckhub.com",
    "category": "🌐 Community Hubs and Registries",
